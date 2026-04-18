@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <h1>⛅ Weather App</h1>
+    <div class="tab-container">
+      <p class="tab" data-userWeather>Your Weather</p>
+      <p class="tab" data-searchWeather>Search Weather</p>
+    </div>
+
+    <div class="weather-container">
+
+      <!-- Grant Location Access -->
+      <div class="sub-container grant-location-container">
+        <div class="location-icon">📍</div>
+        <p class="grant-title">Grant Location Access</p>
+        <p class="grant-sub">Allow access to get your local weather information</p>
+        <button class="btn" data-grantAccess>GRANT ACCESS</button>
+      </div>
+
+      <!-- Search Form -->
+      <form class="form-container" data-searchForm>
+        <input placeholder="Search for a city..." data-searchInput autocomplete="off">
+        <button class="btn search-btn" type="submit">🔍</button>
+      </form>
+
+      <!-- Error Message -->
+      <div class="error-container sub-container" data-errorContainer>
+        <div class="error-icon">❌</div>
+        <p class="error-title">City Not Found</p>
+        <p class="error-sub" data-errorMsg>The city name you entered is invalid. Please try again.</p>
+      </div>
+
+      <!-- Loading Screen -->
+      <div class="loading-container sub-container">
+        <div class="spinner"></div>
+        <p>Loading Weather...</p>
+      </div>
+
+      <!-- Weather Info -->
+      <div class="sub-container user-info-container">
+        <div class="name">
+          <p data-cityName></p>
+          <img data-countryIcon alt="" class="country-flag">
+        </div>
+        <p data-weatherDesc></p>
+        <img data-weatherIcon alt="" class="weather-icon-img">
+        <p data-temp class="temp-display"></p>
+        <div class="parameter-container">
+          <div class="parameter">
+            <span class="param-icon">💨</span>
+            <p>Wind Speed</p>
+            <p data-windspeed></p>
+          </div>
+          <div class="parameter">
+            <span class="param-icon">💧</span>
+            <p>Humidity</p>
+            <p data-humidity></p>
+          </div>
+          <div class="parameter">
+            <span class="param-icon">☁️</span>
+            <p>Clouds</p>
+            <p data-cloudiness></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
